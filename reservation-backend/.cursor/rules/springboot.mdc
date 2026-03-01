@@ -1,0 +1,96 @@
+---
+description: Java 25 and Spring Boot best practices for reservation-backend
+alwaysApply: true
+---
+
+# Spring Boot & Java 25 Standards
+
+## Project Structure
+
+Use this layout under `src/main/java/dev/redsmile/reservation_backend/`:
+
+```
+dev.redsmile.reservation_backend/
+├── ReservationBackendApplication.java
+├── config/              # @Configuration, security, Jackson, etc.
+├── controller/          # @RestController, HTTP entry points
+├── dto/                 # Request/response records (Java records only)
+│   ├── request/         # Incoming DTOs
+│   └── response/        # Outgoing DTOs
+├── entity/              # JPA @Entity classes
+├── repository/          # Spring Data JPA interfaces (JpaRepository)
+├── service/             # @Service, business logic
+└── exception/           # Custom exceptions, @ControllerAdvice, error DTOs
+```
+
+- **config**: Bean definitions, security, CORS, custom serialization.
+- **controller**: Thin layer; validate input, delegate to service, return DTOs.
+- **dto**: Use **Java records** only; no classes for DTOs.
+- **entity**: JPA entities; persistence model only.
+- **repository**: Data access; no business logic.
+- **service**: Business logic; transactional boundaries.
+- **exception**: Global error handling and error response DTOs.
+
+## Naming (English Only)
+
+- **Classes, interfaces, records**: PascalCase (e.g. `ReservationService`, `CreateReservationRequest`).
+- **Methods and variables**: camelCase (e.g. `findById`, `reservationDate`).
+- **Constants**: UPPER_SNAKE_CASE (e.g. `MAX_PAGE_SIZE`).
+- **Packages**: lowercase (e.g. `dev.redsmile.reservation_backend.service`).
+
+All names must be in **English**.
+
+## Javadoc for Public API
+
+- **Every public method** (controller, service, public utility) must have Javadoc.
+- Include `@param` for each parameter, `@return` when applicable, `@throws` for declared exceptions.
+
+```java
+/**
+ * Finds a reservation by its unique identifier.
+ *
+ * @param id the reservation ID (must not be null)
+ * @return the reservation if found
+ * @throws ResourceNotFoundException if no reservation exists for the given id
+ */
+public ReservationResponse findById(UUID id) { ... }
+```
+
+- Document public classes and records with a short description and `@param` for record components if they are part of the public API.
+
+## DTOs: Java Records Only
+
+- All DTOs (request/response) must be **Java records** in `dto/request/` and `dto/response/`.
+- Use compact or canonical constructors when validation or normalization is needed.
+- Prefer immutable data; avoid setters and mutable fields.
+
+```java
+// dto/response/ReservationResponse.java
+public record ReservationResponse(
+    UUID id,
+    LocalDateTime createdAt,
+    String status
+) {}
+
+// dto/request/CreateReservationRequest.java
+public record CreateReservationRequest(
+    UUID resourceId,
+    LocalDateTime startTime,
+    LocalDateTime endTime
+) {}
+```
+
+## Java 25 & Spring Boot Practices
+
+- Use **Java 25** language features where they improve clarity (e.g. records, pattern matching, sealed types if applicable).
+- Prefer **constructor injection** for dependencies; avoid field injection.
+- Keep **controllers thin**: parse/validate input, call service, map to response DTO.
+- Keep **services transactional** where they modify data (`@Transactional` at service layer).
+- Use **meaningful HTTP status codes** and consistent error response DTOs (from `exception/`).
+- Prefer **optional** and streams for nullable or multi-item handling; avoid null when an API can return “absent.”
+- Use **var** only when it improves readability (e.g. long generic types); prefer explicit types for public method return types and parameters.
+
+## Consistency
+
+- Use the same DTO for the same concept across endpoints when possible (e.g. one `ReservationResponse`).
+- Keep entity ↔ DTO mapping in one place (e.g. in the service or a small mapper); do not expose entities directly in API responses.
