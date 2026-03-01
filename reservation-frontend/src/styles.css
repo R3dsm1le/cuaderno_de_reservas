@@ -1,0 +1,217 @@
+/* Global styles & Tailwind entrypoint */
+@import 'tailwindcss';
+
+:root {
+  --color-bg: #fdfbf7; /* Warm Paper */
+  --color-fg: #2d2d2d; /* Soft Pencil Black */
+  --color-muted: #e5e0d8; /* Old Paper / Erased Pencil */
+  --color-accent: #ff4d4d; /* Red Correction Marker */
+  --color-border: #2d2d2d; /* Pencil Lead */
+  --color-secondary: #2d5da1; /* Blue Ballpoint Pen */
+
+  --radius-wobbly: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  --radius-wobbly-md: 48px 12px 40px 16px / 16px 40px 12px 44px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background-color: var(--color-bg);
+  color: var(--color-fg);
+  font-family: 'Patrick Hand', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    'Segoe UI', sans-serif;
+  background-image: radial-gradient(var(--color-muted) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: 'Kalam', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.paper-app {
+  @apply min-h-screen flex items-center justify-center px-4 py-10;
+}
+
+.paper-shell {
+  max-width: 64rem;
+  width: 100%;
+}
+
+.paper-header {
+  background-color: #fff9c4; /* Post-it yellow */
+  border: 3px solid var(--color-border);
+  border-radius: var(--radius-wobbly);
+  box-shadow: 8px 8px 0 0 var(--color-border);
+  position: relative;
+}
+
+.paper-header::before {
+  content: '';
+  position: absolute;
+  inset-inline: 20%;
+  top: -10px;
+  height: 18px;
+  background: rgba(0, 0, 0, 0.06);
+  transform: rotate(-1.5deg);
+}
+
+.wobbly {
+  border-radius: var(--radius-wobbly);
+}
+
+.wobbly-md {
+  border-radius: var(--radius-wobbly-md);
+}
+
+.shadow-hand {
+  box-shadow: 4px 4px 0 0 var(--color-border);
+}
+
+.shadow-hand-lg {
+  box-shadow: 8px 8px 0 0 var(--color-border);
+}
+
+.card-hand {
+  background-color: #ffffff;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-wobbly-md);
+  box-shadow: 3px 3px 0 0 rgba(45, 45, 45, 0.12);
+}
+
+.btn-hand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  padding-inline: 1.5rem;
+  padding-block: 0.65rem;
+  min-height: 3rem;
+  border-radius: var(--radius-wobbly);
+  border-width: 3px;
+  border-style: solid;
+  border-color: var(--color-border);
+  background-color: #ffffff;
+  color: var(--color-fg);
+  font-family: 'Patrick Hand', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    'Segoe UI', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  box-shadow: 4px 4px 0 0 var(--color-border);
+  cursor: pointer;
+  transition:
+    transform 100ms ease-out,
+    box-shadow 100ms ease-out,
+    background-color 100ms ease-out,
+    color 100ms ease-out;
+}
+
+.btn-hand:hover:not(:disabled) {
+  background-color: var(--color-accent);
+  color: #ffffff;
+  box-shadow: 2px 2px 0 0 var(--color-border);
+  transform: translate(2px, 2px) rotate(-0.5deg);
+}
+
+.btn-hand:active:not(:disabled) {
+  box-shadow: none;
+  transform: translate(4px, 4px) rotate(-1deg);
+}
+
+.btn-hand:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-hand-secondary {
+  background-color: var(--color-muted);
+}
+
+.btn-hand-secondary:hover:not(:disabled) {
+  background-color: var(--color-secondary);
+  color: #ffffff;
+}
+
+.input-hand {
+  width: 100%;
+  padding-inline: 0.9rem;
+  padding-block: 0.55rem;
+  border-radius: var(--radius-wobbly-md);
+  border: 2px solid var(--color-border);
+  background-color: #ffffff;
+  color: var(--color-fg);
+  font-family: inherit;
+  font-size: 1rem;
+  outline: none;
+  transition:
+    border-color 120ms ease-out,
+    box-shadow 120ms ease-out,
+    transform 80ms ease-out;
+}
+
+.input-hand::placeholder {
+  color: rgba(45, 45, 45, 0.4);
+}
+
+.input-hand:focus {
+  border-color: var(--color-secondary);
+  box-shadow: 0 0 0 2px rgba(45, 93, 161, 0.28);
+  transform: translate(-1px, -1px);
+}
+
+.badge-hand {
+  display: inline-flex;
+  align-items: center;
+  padding-inline: 0.75rem;
+  padding-block: 0.3rem;
+  border-radius: 999px;
+  border: 2px solid var(--color-border);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.badge-hand--active {
+  background-color: #d1fae5;
+  color: #064e3b;
+}
+
+.badge-hand--muted {
+  background-color: #e5e0d8;
+  color: #4b5563;
+}
+
+.toast-hand {
+  border-radius: var(--radius-wobbly-md);
+  border: 2px solid var(--color-border);
+  box-shadow: 4px 4px 0 0 var(--color-border);
+  background-color: #ffffff;
+  color: var(--color-fg);
+}
+
+.toast-hand--error {
+  background-color: #fee2e2;
+}
+
+.toast-hand--success {
+  background-color: #dcfce7;
+}
+
+.jiggle-hover {
+  transition: transform 100ms ease-out;
+}
+
+.jiggle-hover:hover {
+  transform: rotate(-1.5deg) translateY(-1px);
+}

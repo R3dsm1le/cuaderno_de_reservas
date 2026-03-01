@@ -1,0 +1,53 @@
+<div class="paper-app">
+  <div class="paper-shell space-y-8 md:space-y-10">
+    <header class="paper-header p-6 md:p-8 jiggle-hover">
+      <div class="relative z-10 space-y-2">
+        <p class="text-xs md:text-sm uppercase tracking-[0.25em] text-slate-800">
+          Cuaderno de reservas
+        </p>
+        <h1 class="text-4xl md:text-5xl leading-tight">
+          Sistema de reservas
+          <span class="-rotate-6 inline-block text-rose-500">!</span>
+        </h1>
+        <p class="max-w-xl text-base md:text-lg text-slate-800">
+          Gestiona tus reservas como si fueran notas en tu cuaderno: claras, visibles y siempre a mano.
+        </p>
+      </div>
+
+      <div
+        class="pointer-events-none absolute -right-6 top-10 hidden rotate-3 text-xs text-slate-800 md:block"
+      >
+        <span
+          class="inline-block rounded-full border-2 border-dashed border-slate-800 bg-white px-3 py-1 shadow-hand"
+        >
+          👉 No olvides confirmar
+        </span>
+      </div>
+    </header>
+
+    <main class="space-y-8 md:space-y-10">
+      <section
+        class="card-hand wobbly-md shadow-hand bg-white/95 p-6 md:p-8 -rotate-1"
+        aria-labelledby="nueva-reserva-heading"
+      >
+        <h2
+          id="nueva-reserva-heading"
+          class="mb-4 text-2xl md:text-3xl leading-snug text-slate-900 flex items-center gap-2"
+        >
+          Nueva reserva
+          <span class="badge-hand badge-hand--muted text-[0.65rem] md:text-xs">
+            Paso 1
+          </span>
+        </h2>
+        <app-crear-reserva-form (reservaCreada)="tablaReservas.loadReservas()" />
+      </section>
+
+      <section aria-labelledby="tabla-reservas-heading">
+        <app-tabla-reservas #tablaReservas />
+      </section>
+    </main>
+  </div>
+
+  <app-toast />
+  <router-outlet />
+</div>
