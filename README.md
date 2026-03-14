@@ -1,5 +1,6 @@
 <div align="center">
   <h1>🏨 Reservation Project ─ Gestor de Reservas</h1>
+  <img width="677" height="369" alt="Image" src="https://github.com/user-attachments/assets/2cc01dea-f1fb-4e57-802b-2f254b89d48c" />
   
   <p><strong>ESTRUCTURADO! ESCALABLE!</strong></p>
   
@@ -62,6 +63,10 @@ Crea una base de datos en PostgreSQL llamada `g1-reservation`.
    ```bash
    ng serve
    ```
+
+
+<img width="750" height="746" alt="Image" src="https://github.com/user-attachments/assets/29d67798-2ba2-4e91-a41a-419839d46eca" />
+
 
    > **💡 Nota (Usuarios de Windows):** Si la terminal informa que los scripts están deshabilitados, ejecuta el siguiente comando en PowerShell para otorgar los permisos necesarios:
    > ```powershell
